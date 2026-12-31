@@ -1,6 +1,8 @@
-﻿# CAT VARC practice
+# CAT RC practice
 
-A phone-first practice app for the verbal section of the CAT, built from past papers (1991-2011 and 2017-2022). Installable, works offline.
+A phone-first practice app for CAT reading comprehension, built from past papers (1991-2011 and 2017-2022). Installable, works offline.
 
-- Questions come from publicly circulated past papers. Many older papers have no official key; answers marked "Unofficial" were worked out by Claude and may be wrong.
-- Source files in `questions.json` and `passages.json`.
+- 168 timed RC sets (959 questions) with an explanation for every answer, plus para jumbles, summaries and other verbal questions.
+- Answers follow the keys printed with the papers. The 2022 answers were checked against two published coaching keys.
+- Explanations were written by Claude and are not official.
+- Data is in `questions.json`, `passages.json` and `explanations.json`.

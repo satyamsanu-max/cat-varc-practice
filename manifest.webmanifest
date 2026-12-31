@@ -1,13 +1,13 @@
 {
- "name": "CAT VARC practice",
- "short_name": "CAT VARC",
- "description": "Past-paper CAT verbal ability practice, built for phones.",
+ "name": "CAT RC practice",
+ "short_name": "CAT RC",
+ "description": "168 timed reading comprehension sets from past CAT papers, built for phones.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0e1219",
- "theme_color": "#2d4fd1",
+ "background_color": "#100e1a",
+ "theme_color": "#5645d4",
  "categories": [
   "education"
  ],
