@@ -225,6 +225,7 @@ main.pm{padding-bottom:calc(96px + var(--safe-b))}
 .ro .l{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .72rem var(--ui);color:var(--mute);margin-top:1px}
 .ro.ok{border-color:var(--ok);background:var(--ok-bg)}.ro.no{border-color:var(--bad);background:var(--bad-bg)}
 .ro .t{flex:none;margin-left:auto;font:700 .66rem var(--ui);text-transform:uppercase;letter-spacing:.04em;padding-top:.25rem}
+.why{margin-top:.6rem;font-size:.86rem;line-height:1.5}.why p{margin:.35rem 0 0}.why details{margin-top:.5rem;border-top:1px solid var(--line,rgba(127,127,127,.25));padding-top:.4rem}.why summary{cursor:pointer;font-weight:600;color:var(--accent);padding:.25rem 0}.why li{margin:.3rem 0;list-style:none}.why ul{margin:.2rem 0 0;padding:0}.why .wl{display:inline-block;min-width:1.3rem;font-weight:700}
 .fix{margin-top:.7rem;border-radius:10px;padding:.6rem .8rem;font-size:.88rem;background:var(--accent-soft)}
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.55rem 1rem;border-radius:999px;font-size:.88rem;z-index:60}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -264,7 +265,7 @@ var prefs = load('prefs', { size: 17, year: 'all', count: 20, onlyAns: true, shu
 if (!prefs.theme) prefs.theme = 'auto';
 if (prefs.auto === undefined) prefs.auto = false;
 var sess = load('sess', null);        // { ids, i, res, picks, title }
-var Q = [], P = {}, byId = {};
+var Q = [], P = {}, byId = {}, X = {};
 var ui = { saved: 'mistakes' };
 
 /* ---------- helpers ---------- */
@@ -726,7 +727,7 @@ function openRcStart(k) {
     } else {
       h += '<div class="lab">Timer</div><div class="seg"><button data-t="1" class="' + (st.timer ? 'on' : '') + '">Countdown</button><button data-t="0" class="' + (!st.timer ? 'on' : '') + '">No timer</button></div>';
       if (st.timer) h += '<div class="step"><button class="sz" data-m="-1" aria-label="One minute less">\u2212</button><div><b>' + st.mins + ' min</b><span>' + (st.mins === s.ideal ? 'ideal for this set' : 'ideal is ' + s.ideal + ' min') + '</span></div><button class="sz" data-m="1" aria-label="One minute more">+</button></div>';
-      h += '<div style="margin-top:1rem"><button class="btn p block" id="go">' + (r ? 'Try again' : 'Start') + '</button></div>';
+      h += '<div style="margin-top:1rem;display:grid;gap:.6rem">' + (r ? '<button class="btn p block" id="seeres">See last result and explanations</button><button class="btn block" id="go">Try again</button>' : '<button class="btn p block" id="go">Start</button>') + '</div>';
     }
     h += '<div style="margin-top:.6rem"><button class="btn block" id="cl">Close</button></div>';
     $('.sheet', scrim).innerHTML = h;
@@ -737,6 +738,7 @@ function openRcStart(k) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.t !== undefined) { st.timer = b.dataset.t === '1'; draw(); }
     else if (b.dataset.m) { st.mins = Math.max(3, Math.min(40, st.mins + +b.dataset.m)); draw(); }
+    else if (b.id === 'seeres') { scrim.remove(); ui.rck = k; go('rcres'); }
     else if (b.id === 'go') { scrim.remove(); beginRc(k, st.timer ? st.mins * 60 : 0); }
     else if (b.id === 'fresh') { scrim.remove(); rcd = null; save('rcd', null); openRcStart(k); }
     else if (b.id === 'res') { scrim.remove(); cur = rcd; go('rcset'); }
@@ -826,7 +828,21 @@ function viewRcResult() {
       var c = o[0] === q.c ? 'ok' : o[0] === pick ? 'no' : '';
       h += '<div class="ro ' + c + '"><span class="l">' + esc(o[0]) + '</span><span>' + esc(o[1]) + '</span>' + (o[0] === q.c ? '<span class="t" style="color:var(--ok)">Answer</span>' : o[0] === pick ? '<span class="t" style="color:var(--bad)">You</span>' : '') + '</div>';
     });
-    if (!ok) h += '<div class="fix"><b>Correction.</b> ' + (pick ? 'You chose ' + esc(pick) + '. ' : 'You skipped this one. ') + 'The answer is <b>' + esc(q.c) + '</b>. Reread the passage for the line that supports it, then compare it with the option you picked.</div>';
+    var ex = X[q.id];
+    if (!ok) {
+      h += '<div class="fix"><b>Correction.</b> ' + (pick ? 'You chose ' + esc(pick) + '. ' : 'You skipped this one. ') + 'The answer is <b>' + esc(q.c) + '</b>.' + (ex ? '' : ' Reread the passage for the line that supports it, then compare it with the option you picked.') + '</div>';
+    }
+    if (ex) {
+      h += '<div class="why">';
+      if (!ok) {
+        h += '<p><b>Why ' + esc(q.c) + ' is right.</b> ' + esc(ex.e) + '</p>';
+        if (pick && ex.w && ex.w[pick]) h += '<p><b>Why ' + esc(pick) + ' is not.</b> ' + esc(ex.w[pick]) + '</p>';
+      }
+      var others = q.o.filter(function (o) { return o[0] !== q.c && !(pick && !ok && o[0] === pick) && ex.w && ex.w[o[0]]; });
+      if (ok) h += '<details><summary>Why ' + esc(q.c) + ' is right</summary><p>' + esc(ex.e) + '</p>' + (others.length ? '<ul>' + others.map(function (o) { return '<li><span class="wl">' + esc(o[0]) + '</span>' + esc(ex.w[o[0]]) + '</li>'; }).join('') + '</ul>' : '') + '</details>';
+      else if (others.length) h += '<details><summary>Why the other options are wrong</summary><ul>' + others.map(function (o) { return '<li><span class="wl">' + esc(o[0]) + '</span>' + esc(ex.w[o[0]]) + '</li>'; }).join('') + '</ul></details>';
+      h += '</div>';
+    }
     if (q.u === 1) h += '<div class="note">Unofficial answer, worked out by Claude. It can be wrong.</div>';
     else if (q.u === 2) h += '<div class="note">Disputed answer from a coaching institute\u2019s key.</div>';
     h += '</div>';
@@ -892,9 +908,9 @@ document.addEventListener('touchend', function (e) {
 function fail(msg) { $('#app').innerHTML = '<main><div class="empty">' + esc(msg) + '</div></main>'; }
 $('#app').innerHTML = '<main><div class="empty">Loading questions\u2026</div></main>';
 setSize(); setTheme();
-(window.__D ? Promise.resolve(window.__D) : Promise.all([fetch('questions.json').then(function (r) { return r.json(); }), fetch('passages.json').then(function (r) { return r.json(); })]))
+(window.__D ? Promise.resolve(window.__D) : Promise.all([fetch('questions.json').then(function (r) { return r.json(); }), fetch('passages.json').then(function (r) { return r.json(); }), fetch('explanations.json').then(function (r) { return r.json(); }).catch(function () { return {}; })]))
   .then(function (d) {
-    Q = d[0]; d[1].forEach(function (p) { P[p.k] = fix(p.t); });
+    Q = d[0]; X = d[2] || {}; d[1].forEach(function (p) { P[p.k] = fix(p.t); });
     Q.forEach(function (q) { q.st = fix(q.st); q.a = fix(q.a); if (q.se) q.se = q.se.map(fix); if (q.o) q.o = q.o.map(function (o) { return [o[0], fix(o[1])]; }); });
     Q.forEach(function (q) {
       if (q.t !== 'RC' && !(q.t === 'Vocabulary' && /according to the (author|passage)/i.test(q.st || ''))) q.p = null;
@@ -913,7 +929,7 @@ setSize(); setTheme();
     buildSets(); if (rcd && !setByKey[rcd.k]) { rcd = null; save('rcd', null); }
     route();
   })
-  .catch(function () { fail('Could not load the question files. Check your connection and reload.'); });
+  .catch(function (e) { if (window.console) console.error(e); fail('Could not load the question files. Check your connection and reload.'); });
 })();
 </script>
 </body>
