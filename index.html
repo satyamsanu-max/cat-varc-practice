@@ -289,13 +289,14 @@ main.pm{padding-bottom:calc(96px + var(--safe-b))}
     'ios-app': ['Open in Safari first', [['This page is open inside another app, which cannot install it. Tap <b>Copy link</b> below.', ''], ['Open <b>Safari</b> and paste the link', ''], ['Tap <b>Share</b>, then <b>Add to Home Screen</b>', SHARE]]],
     'and-app': ['Open in Chrome first', [['This page is open inside another app, which cannot install it. Tap <b>Open in Chrome</b> below.', ''], ['In Chrome, tap <b>Install</b> at the top of this page', '']]],
     'and-other': ['Open in Chrome', [['Chrome installs this best. Tap <b>Open in Chrome</b> below.', ''], ['In Chrome, tap <b>Install</b> at the top of this page', '']]],
-    desktop: ['Install on your phone', [['Open this link on your phone', ''], ['Tap <b>Install</b> at the top of the page', '']]]
+    desktop: ['Install on your phone', [['Scan this code with your phone camera', ''], ['On the phone, tap <b>Install</b> at the top of the page', '']]]
   };
   function guide() {
     var k = kind(), g = G[k], d = document.createElement('div');
     d.className = 'scrim';
     d.innerHTML = '<div class="sheet" role="dialog" aria-label="' + g[0] + '"><h3>' + g[0] + '</h3><p class="lead">It opens full screen from its own icon and works offline.</p><ol class="steps">' +
       g[1].map(function (x, i) { return '<li><i>' + (i + 1) + '</i><span>' + x[0] + '</span>' + x[1] + '</li>'; }).join('') + '</ol>' +
+      (k === 'desktop' ? '<img src="install-qr.png" alt="QR code for the app link" width="220" height="220" style="display:block;margin:0 auto 1rem;border-radius:14px;image-rendering:pixelated">' : '') +
       '<div style="display:grid;gap:.6rem">' +
       (/^and-/.test(k) ? '<a class="btn p block" style="text-decoration:none;display:grid;place-items:center" href="intent://' + URL0.slice(8) + '#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a>' : '') +
       (/-app$|-other$|desktop/.test(k) ? '<button class="btn block' + (/^and/.test(k) ? '' : ' p') + '" id="icopy">Copy link</button>' : '') +
@@ -325,7 +326,7 @@ main.pm{padding-bottom:calc(96px + var(--safe-b))}
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     var had = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !/^#(rcset|session)/.test(location.hash)) location.reload(); had = true; });
-    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+    window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').then(function (r) { document.addEventListener('visibilitychange', function () { if (!document.hidden) r.update().catch(function () {}); }); }).catch(function () {}); });
   }
 })();
 </script>
