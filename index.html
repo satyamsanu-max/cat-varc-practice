@@ -104,6 +104,12 @@ h2{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut
 .era{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.era .pill{padding:.4rem .2rem;min-height:54px;border-radius:14px;line-height:1.25;font-size:.92rem}.era .pill small{display:block;font-weight:500;font-size:.76rem;opacity:.85}
 .eranote{color:var(--mute);font-size:.84rem;margin:.7rem .1rem 0}
 
+.instb{flex:none;min-height:44px;padding:0 1.05rem;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent,#fff);font-weight:700;font-size:.92rem}
+.steps{list-style:none;margin:0 0 1rem;padding:0;display:grid;gap:.6rem}
+.steps li{display:flex;align-items:center;gap:.8rem;background:var(--bg);border-radius:14px;padding:.75rem .85rem;line-height:1.35}
+.steps i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 .85rem var(--ui);font-style:normal}
+.steps span{flex:1}.steps svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 /* tab bar */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
 .tabs div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
@@ -261,17 +267,61 @@ main.pm{padding-bottom:calc(96px + var(--safe-b))}
 <div id="app"></div>
 <script>
 (function () {
-  var dp = null, standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; var b = document.getElementById('inst'); if (b) b.hidden = false; });
-  window.__installCard = function () {
-    if (standalone) return '';
-    return '<div class="card" style="margin-top:1rem"><b>Install on your phone</b><div style="color:var(--mute);font-size:.88rem;margin:.2rem 0 .7rem">' +
-      (ios ? 'Tap the Share button, then <b>Add to Home Screen</b>. It then opens full screen and works offline.' : 'Add it to your home screen. It then opens full screen and works offline.') +
-      '</div>' + (ios ? '' : '<button class="btn p block" id="inst" data-act="install"' + (dp ? '' : ' hidden') + '>Install app</button><div id="inst2" style="color:var(--mute);font-size:.82rem' + (dp ? ';display:none' : '') + '">If there is no button, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>.</div>') + '</div>';
+  var URL0 = 'https://satyamsanu-max.github.io/cat-varc-practice/';
+  var dp = null, ua = navigator.userAgent, standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1), android = /android/i.test(ua);
+  function kind() {
+    var inapp = /; wv\)|FBAN|FBAV|FB_IAB|Instagram|GSA\/|Snapchat|Line\/|LinkedInApp|Twitter|WhatsApp|Telegram/i.test(ua);
+    if (ios) return inapp || !/Safari\//.test(ua) ? 'ios-app' : /CriOS|FxiOS|EdgiOS/.test(ua) ? 'ios-chrome' : 'ios';
+    if (android) return inapp ? 'and-app' : /SamsungBrowser/.test(ua) ? 'samsung' : /Firefox/.test(ua) ? 'firefox' : /EdgA|OPR\/|MiuiBrowser|UCBrowser|HeyTapBrowser|VivoBrowser|DuckDuckGo/i.test(ua) ? 'and-other' : 'chrome';
+    return 'desktop';
+  }
+  var DOTS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5h.01M12 12h.01M12 19h.01" style="stroke-width:4"/></svg>',
+    SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',
+    ADD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM12 8v8M8 12h8"/></svg>',
+    BARS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>';
+  var G = {
+    chrome: ['Install from Chrome', [['Tap the three dots at the top right of Chrome', DOTS], ['Tap <b>Add to Home screen</b> or <b>Install app</b>. You may need to scroll the list.', ADD], ['Tap <b>Install</b>', '']]],
+    samsung: ['Install from Samsung Internet', [['Tap the menu at the bottom right', BARS], ['Tap <b>Add page to</b> or <b>Add to</b>, then <b>Home screen</b>', ADD], ['Tap <b>Add</b>', '']]],
+    firefox: ['Install from Firefox', [['Tap the three dots beside the address bar', DOTS], ['Tap <b>Install</b> or <b>Add to Home screen</b>', ADD]]],
+    ios: ['Install on iPhone', [['Tap <b>Share</b> in Safari. If you do not see it, tap the three dots first.', SHARE], ['Scroll down and tap <b>Add to Home Screen</b>', ADD], ['Tap <b>Add</b>', '']]],
+    'ios-chrome': ['Install on iPhone', [['Tap <b>Share</b> beside the address bar', SHARE], ['Scroll down and tap <b>Add to Home Screen</b>', ADD], ['Tap <b>Add</b>', '']]],
+    'ios-app': ['Open in Safari first', [['This page is open inside another app, which cannot install it. Tap <b>Copy link</b> below.', ''], ['Open <b>Safari</b> and paste the link', ''], ['Tap <b>Share</b>, then <b>Add to Home Screen</b>', SHARE]]],
+    'and-app': ['Open in Chrome first', [['This page is open inside another app, which cannot install it. Tap <b>Open in Chrome</b> below.', ''], ['In Chrome, tap <b>Install</b> at the top of this page', '']]],
+    'and-other': ['Open in Chrome', [['Chrome installs this best. Tap <b>Open in Chrome</b> below.', ''], ['In Chrome, tap <b>Install</b> at the top of this page', '']]],
+    desktop: ['Install on your phone', [['Open this link on your phone', ''], ['Tap <b>Install</b> at the top of the page', '']]]
   };
-  document.addEventListener('click', function (e) { if (e.target.closest('[data-act=install]') && dp) { dp.prompt(); dp.userChoice.then(function () { dp = null; var b = document.getElementById('inst'); if (b) b.hidden = true; }); } });
-  window.addEventListener('appinstalled', function () { standalone = true; });
+  function guide() {
+    var k = kind(), g = G[k], d = document.createElement('div');
+    d.className = 'scrim';
+    d.innerHTML = '<div class="sheet" role="dialog" aria-label="' + g[0] + '"><h3>' + g[0] + '</h3><p class="lead">It opens full screen from its own icon and works offline.</p><ol class="steps">' +
+      g[1].map(function (x, i) { return '<li><i>' + (i + 1) + '</i><span>' + x[0] + '</span>' + x[1] + '</li>'; }).join('') + '</ol>' +
+      '<div style="display:grid;gap:.6rem">' +
+      (/^and-/.test(k) ? '<a class="btn p block" style="text-decoration:none;display:grid;place-items:center" href="intent://' + URL0.slice(8) + '#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a>' : '') +
+      (/-app$|-other$|desktop/.test(k) ? '<button class="btn block' + (/^and/.test(k) ? '' : ' p') + '" id="icopy">Copy link</button>' : '') +
+      '<button class="btn block" id="icl">Close</button></div>' +
+      (k === 'chrome' || k === 'samsung' ? '<p class="lead" style="margin:.9rem 0 0">No such option? It may already be installed: look for the <b>CAT RC</b> icon among your apps.</p>' : '') + '</div>';
+    d.addEventListener('click', function (e) {
+      if (e.target === d || e.target.id === 'icl') d.remove();
+      else if (e.target.id === 'icopy') {
+        var ok = function () { e.target.textContent = 'Copied'; }, no = function () { e.target.outerHTML = '<input readonly aria-label="App link" value="' + URL0 + '" onfocus="this.select()" style="width:100%;min-height:48px;padding:0 .8rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)">'; };
+        if (navigator.clipboard) navigator.clipboard.writeText(URL0).then(ok, no); else no();
+      }
+    });
+    document.body.appendChild(d);
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dp = e; });
+  window.__installBtn = function () { return standalone ? '' : '<button class="instb" data-act="install">Install</button>'; };
+  window.__installCard = function () {
+    return standalone ? '' : '<div class="card" style="margin-top:1rem"><b>Install on your phone</b><div style="color:var(--mute);font-size:.88rem;margin:.2rem 0 .7rem">Opens full screen from its own icon and works offline.</div><button class="btn p block" data-act="install">Install app</button></div>';
+  };
+  function hide() { document.querySelectorAll('[data-act=install]').forEach(function (b) { (b.closest('.card') || b).remove(); }); }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-act=install]')) return;
+    if (!dp) { guide(); return; }
+    var p = dp; dp = null; p.prompt();
+  });
+  window.addEventListener('appinstalled', function () { standalone = true; hide(); });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     var had = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !/^#(rcset|session)/.test(location.hash)) location.reload(); had = true; });
@@ -434,7 +484,7 @@ function typeAcc(t) {
 function viewHome() {
   var done = SETS.filter(function (x) { return rcs[x.k]; }), days = loadDays(), today = days[dayKey(Date.now())] || 0, goal = prefs.goal || 2;
   var run = rcd && setByKey[rcd.k], nx = run || nextSet(), st = streak(), fresh = !done.length;
-  var h = '<div class="top"><h1>CAT RC practice<div class="sub">' + SETS.length + ' timed sets from real CAT papers</div></h1></div><main><div class="stack">';
+  var h = '<div class="top"><h1>CAT RC practice<div class="sub">' + SETS.length + ' timed sets from real CAT papers</div></h1>' + (window.__installBtn ? window.__installBtn() : '') + '</div><main><div class="stack">';
   if (nx) {
     h += '<section class="next"><span class="k">' + (run ? 'Pick up where you left off' : fresh ? 'Start here' : 'Next for you') + '</span><span class="big3">' + nx.label + '</span>' +
       '<span class="m">' + (run ? Object.keys(rcd.picks).length + ' of ' + nx.qs.length + ' answered \u00b7 ' + fmt(rcd.elapsed) + ' used' : 'CAT ' + esc(nx.src) + ' \u00b7 ' + nx.qs.length + ' questions \u00b7 ' + nx.ideal + ' min') + '</span>' +
