@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CAT VARC practice</title>
-<meta name="theme-color" content="#0e1219" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f2f4f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0e1a" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f6f5fb" media="(prefers-color-scheme: light)">
 <meta name="claude:search" content="A phone-first practice app for the verbal section of the CAT MBA entrance exam. It holds past-paper reading comprehension passages, para jumbles, odd sentence out, summaries, vocabulary and grammar questions. You pick a type and years, answer one question at a time with instant feedback, and review mistakes and bookmarks. Also called CAT VARC question bank or verbal ability quiz.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png" type="image/png">
@@ -17,9 +17,9 @@
 <style>
 /* Plan: phone-first single column; ink-blue accent on cool slate; Source Serif for reading, Public Sans for controls. */
 :root{
-  --bg:#f2f4f8; --surface:#ffffff; --ink:#141a26; --mute:#5b6677; --line:#dde2ea;
-  --accent:#2d4fd1; --accent-soft:#e8edfd; --on-accent:#ffffff;
-  --ok:#157a3c; --ok-bg:#e4f4ea; --bad:#b3261e; --bad-bg:#fcebea; --warn:#8a5a00; --warn-bg:#fdf3dc;
+  --bg:#f6f5fb; --surface:#ffffff; --ink:#1c1b2e; --mute:#625f7a; --line:#e3e0f0;
+  --accent:#5645d4; --accent-soft:#edeafd; --on-accent:#ffffff; --hero:linear-gradient(135deg,#5645d4,#7c5cf0);
+  --ok:#0b8a5f; --ok-bg:#e1f6ee; --bad:#d6405a; --bad-bg:#fde8ec; --warn:#9a6200; --warn-bg:#fff2d6;
   --ui:'Public Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   --read:'Source Serif 4',Georgia,'Times New Roman',serif;
   --read-size:17px;
@@ -27,15 +27,15 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#0e1219; --surface:#171d27; --ink:#e8ecf3; --mute:#98a3b5; --line:#283141;
-    --accent:#86a0ff; --accent-soft:#1c2542; --on-accent:#0b1020;
-    --ok:#5fd18a; --ok-bg:#12291d; --bad:#ff8b82; --bad-bg:#33181a; --warn:#f0c15a; --warn-bg:#2f2610; color-scheme:dark;
+    --bg:#0f0e1a; --surface:#1a1930; --ink:#ecebff; --mute:#a09db9; --line:#2d2b4a;
+    --accent:#a093ff; --accent-soft:#272450; --on-accent:#120f2e; --hero:linear-gradient(135deg,#4a3cc0,#7254e0);
+    --ok:#4bdca0; --ok-bg:#10302a; --bad:#ff7a90; --bad-bg:#3a1a26; --warn:#ffc65c; --warn-bg:#352a10; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#0e1219; --surface:#171d27; --ink:#e8ecf3; --mute:#98a3b5; --line:#283141;
-  --accent:#86a0ff; --accent-soft:#1c2542; --on-accent:#0b1020;
-  --ok:#5fd18a; --ok-bg:#12291d; --bad:#ff8b82; --bad-bg:#33181a; --warn:#f0c15a; --warn-bg:#2f2610; color-scheme:dark;
+  --bg:#0f0e1a; --surface:#1a1930; --ink:#ecebff; --mute:#a09db9; --line:#2d2b4a;
+  --accent:#a093ff; --accent-soft:#272450; --on-accent:#120f2e; --hero:linear-gradient(135deg,#4a3cc0,#7254e0);
+  --ok:#4bdca0; --ok-bg:#10302a; --bad:#ff7a90; --bad-bg:#3a1a26; --warn:#ffc65c; --warn-bg:#352a10; color-scheme:dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
@@ -61,7 +61,7 @@ main{flex:1;padding:1rem 1rem calc(96px + var(--safe-b))}
 h2{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:1.4rem 0 .6rem;font-weight:700}
 
 /* home */
-.hero{background:var(--accent);color:var(--on-accent);border-radius:18px;padding:1.1rem 1.2rem}
+.hero{background:var(--hero);color:#fff;border-radius:18px;padding:1.1rem 1.2rem}
 .hero b{font-size:1.35rem;display:block;line-height:1.25}
 .hero span{opacity:.85;font-size:.9rem}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.9rem}
@@ -80,7 +80,7 @@ h2{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut
 
 /* tab bar */
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
-.tabs div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr}
+.tabs div{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
 .tabs button{border:0;background:none;padding:.55rem 0 .5rem;color:var(--mute);display:grid;justify-items:center;gap:2px;font-size:.74rem;font-weight:600}
 .tabs button.on{color:var(--accent)}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -121,6 +121,7 @@ h2{font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mut
 .opt{display:flex;gap:.8rem;align-items:flex-start;text-align:left;width:100%;min-height:54px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:.75rem .9rem;font-family:var(--read);font-size:var(--read-size);line-height:1.45}
 .opt .l{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .8rem var(--ui);color:var(--mute);margin-top:1px}
 .opt:active{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:var(--accent-soft)}.opt.sel .l{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.ok .l{background:var(--ok);border-color:var(--ok);color:#fff}
 .opt.no{border-color:var(--bad);background:var(--bad-bg)}.opt.no .l{background:var(--bad);border-color:var(--bad);color:#fff}
 .locked .opt{pointer-events:none}
@@ -184,6 +185,47 @@ select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--li
 .seg button{border:0;border-radius:10px;background:transparent;padding:.55rem;font-weight:600;color:var(--mute);min-height:44px}
 .seg button.on{background:var(--surface);color:var(--ink)}
 .empty{text-align:center;color:var(--mute);padding:2.5rem 1rem}
+.clock{display:inline-flex;align-items:center;gap:.35rem;font:700 .95rem var(--ui);font-variant-numeric:tabular-nums;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:.4rem .8rem;flex:none}
+.clock.low{background:var(--warn-bg);color:var(--warn)}.clock.over{background:var(--bad-bg);color:var(--bad)}
+.stick{position:sticky;top:56px;z-index:18;background:var(--bg);padding:.5rem 1rem;border-bottom:1px solid var(--line)}
+main.pm{padding-bottom:calc(96px + var(--safe-b))}
+.pbox{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.3rem 1.1rem}
+.qchips{display:flex;gap:.45rem;align-items:center;overflow-x:auto;padding:.1rem 0 .9rem}
+.qc{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);font-weight:700;color:var(--mute)}
+.qc.a{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.qc.cur{box-shadow:0 0 0 3px var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.subpill{margin-left:auto;flex:none;border:0;background:var(--accent);color:var(--on-accent);border-radius:999px;padding:.55rem 1.05rem;font-weight:700;min-height:42px}
+.hint{margin-top:1rem;color:var(--mute);font-size:.8rem;text-align:center}
+.setrow{display:flex;gap:.8rem;align-items:center;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.8rem .9rem;min-height:74px;margin-top:.6rem}
+.setrow:active{border-color:var(--accent);background:var(--accent-soft)}
+.setrow b{display:block;font-size:1.02rem}.setrow .m{color:var(--mute);font-size:.8rem}
+.setrow .r{margin-left:auto;text-align:right;font-size:.78rem;color:var(--mute);line-height:1.7;flex:none}
+.stt{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:var(--mute);font:700 .74rem var(--ui)}
+.stt.ok{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}.stt.mid{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}.stt.bad{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}.stt.run{border-style:dashed;border-color:var(--accent);color:var(--accent)}
+.tag{font:700 .72rem var(--ui);padding:.14rem .55rem;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.sumcard{display:flex;gap:1rem;align-items:center}
+.ring{width:84px;height:84px;border-radius:50%;background:conic-gradient(var(--ok) var(--p,0%),var(--line) 0);display:grid;place-items:center;flex:none}
+.ring i{width:64px;height:64px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font:700 .95rem var(--ui);font-style:normal}
+.tstat{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:.8rem}
+.tstat div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.65rem .7rem}
+.sheet .tstat div{background:var(--bg)}
+.tstat b{font-size:1.15rem;display:block}.tstat span{font-size:.74rem;color:var(--mute)}
+.step{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.8rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:.5rem .7rem}
+.step div{text-align:center}.step b{font-size:1.4rem;display:block;line-height:1.2}.step span{font-size:.78rem;color:var(--mute)}
+.step .sz{width:52px;height:52px;font-size:1.4rem}
+.resbox{display:flex;align-items:center;gap:1rem;border-radius:18px;padding:1.1rem 1.2rem;border:1.5px solid}
+.resbox.ok{background:var(--ok-bg);border-color:var(--ok)}.resbox.mid{background:var(--warn-bg);border-color:var(--warn)}.resbox.bad{background:var(--bad-bg);border-color:var(--bad)}
+.resbox b{font-size:1.2rem;display:block}.resbox span{color:var(--mute);font-size:.88rem}
+.big2{font-size:3rem;font-weight:800;line-height:1}.big2 small{font-size:1.3rem;font-weight:600;opacity:.6}
+.resbox.ok .big2{color:var(--ok)}.resbox.mid .big2{color:var(--warn)}.resbox.bad .big2{color:var(--bad)}
+.rq{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.9rem;margin-top:.8rem}
+.badge{font:700 .72rem var(--ui);padding:.15rem .6rem;border-radius:999px}
+.badge.ok{background:var(--ok-bg);color:var(--ok)}.badge.no{background:var(--bad-bg);color:var(--bad)}.badge.sk{background:var(--warn-bg);color:var(--warn)}
+.ro{display:flex;gap:.6rem;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:.55rem .7rem;margin-top:.45rem;font-family:var(--read);font-size:.95rem;line-height:1.45}
+.ro .l{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font:700 .72rem var(--ui);color:var(--mute);margin-top:1px}
+.ro.ok{border-color:var(--ok);background:var(--ok-bg)}.ro.no{border-color:var(--bad);background:var(--bad-bg)}
+.ro .t{flex:none;margin-left:auto;font:700 .66rem var(--ui);text-transform:uppercase;letter-spacing:.04em;padding-top:.25rem}
+.fix{margin-top:.7rem;border-radius:10px;padding:.6rem .8rem;font-size:.88rem;background:var(--accent-soft)}
 .toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:.55rem 1rem;border-radius:999px;font-size:.88rem;z-index:60}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -310,6 +352,9 @@ function route() {
   document.body.classList.toggle('wide', wide());
   if (h === 'session' && sess) return viewSession();
   if (h === 'results' && sess) return viewResults();
+  if (h === 'rc') return viewRcList();
+  if (h === 'rcset') return viewRcSet();
+  if (h === 'rcres') return viewRcResult();
   if (h === 'saved') return viewSaved();
   if (h !== 'home') { location.hash = 'home'; return; }
   viewHome();
@@ -321,6 +366,7 @@ window.addEventListener('resize', function () { var w = wide(); if (w !== docume
 function tabs(on) {
   return '<nav class="tabs"><div>' +
     '<button data-go="home" class="' + (on === 'home' ? 'on' : '') + '">' + IC.home + 'Practice</button>' +
+    '<button data-go="rc" class="' + (on === 'rc' ? 'on' : '') + '">' + IC.list + 'RC sets</button>' +
     '<button data-go="saved" class="' + (on === 'saved' ? 'on' : '') + '">' + IC.saved + 'Review</button></div></nav>';
 }
 function typeCount(t) {
@@ -339,6 +385,7 @@ function viewHome() {
   h += '<main><div class="stack">';
   h += '<div class="hero"><b>Verbal ability, one question at a time</b><span>Pick a type, answer, see the result straight away.</span>' +
     '<div class="stats"><div class="stat"><b>' + s.a + '</b><span>answered</span></div><div class="stat"><b>' + (s.a ? s.pct + '%' : '\u2013') + '</b><span>correct</span></div><div class="stat"><b>' + Object.keys(marks).length + '</b><span>bookmarked</span></div></div></div>';
+  h += '<button class="quick" data-go="rc" style="margin-bottom:.9rem"><div><b>RC sets \u00b7 RC-01 to RC-' + pad2(SETS.length) + '</b><span>' + Object.keys(rcs).length + ' of ' + SETS.length + ' done \u00b7 timed, then check every answer</span></div><i>Open</i></button>';
   h += '<button class="quick" data-act="quick"><div><b>Quick 10</b><span>A mixed set from every type, ready in one tap</span></div><i>Start</i></button>';
   if (sess && sess.i < sess.ids.length && Object.keys(sess.res).length < sess.ids.length) {
     h += '<button class="cont" data-act="resume"><div><b>Continue ' + esc(sess.title) + '</b><span>Question ' + (sess.i + 1) + ' of ' + sess.ids.length + '</span></div><span class="go">Resume</span></button>';
@@ -617,6 +664,179 @@ function viewSaved() {
   viewSaved.list = list;
 }
 
+/* ---------- RC sets (RC-01, RC-02 ...) ---------- */
+var SETS = [], setByKey = {};
+var rcs = load('rcs', {});      // key -> { score, n, time, limit, ideal, at, picks, tries }
+var rcd = load('rcd', null);    // unfinished attempt { k, picks, qi, tab, elapsed, limit }
+var cur = null, rcTimer = null, lastTick = 0;
+IC.list = '<svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>';
+IC.clock = '<svg viewBox="0 0 24 24" width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 3h6"/></svg>';
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function buildSets() {
+  var g = {}, order = [], idx = {}, per = {};
+  Q.forEach(function (q) { if (q.t === 'RC' && q.p && P[q.p]) { if (!g[q.p]) { g[q.p] = []; order.push(q.p); per[q.src] = (per[q.src] || 0) + 1; idx[q.p] = per[q.src]; } g[q.p].push(q); } });
+  SETS = []; setByKey = {};
+  order.forEach(function (k) {
+    var qs = g[k];
+    if (!qs.every(function (x) { return x.a && x.c && x.o && x.o.length; })) return;
+    var words = P[k].split(/\s+/).length;
+    SETS.push({ k: k, qs: qs, y: qs[0].y, src: qs[0].src, pi: idx[k], words: words, ideal: Math.max(4, Math.round(words / 250 + 1.5 * qs.length)) });
+  });
+  SETS.forEach(function (s, i) { s.no = i + 1; s.label = 'RC-' + pad2(i + 1); setByKey[s.k] = s; });
+}
+function tone(p) { return p >= 75 ? 'ok' : p >= 50 ? 'mid' : 'bad'; }
+function rcPct(r) { return Math.round(100 * r.score / r.n); }
+
+function viewRcList() {
+  var done = SETS.filter(function (s) { return rcs[s.k]; });
+  var avg = done.length ? Math.round(done.reduce(function (a, s) { return a + rcPct(rcs[s.k]); }, 0) / done.length) : 0;
+  var under = done.filter(function (s) { return rcs[s.k].time <= s.ideal * 60; }).length;
+  var f = ui.rcf || 'all';
+  var list = SETS.filter(function (s) { return f === 'all' || (f === 'done' ? rcs[s.k] : !rcs[s.k]); });
+  var h = '<div class="top"><h1>RC sets<div class="sub">One passage, all its questions, timed</div></h1></div><main><div class="stack">';
+  h += '<div class="card sumcard"><div class="ring" style="--p:' + (SETS.length ? Math.round(100 * done.length / SETS.length) : 0) + '%"><i>' + done.length + '/' + SETS.length + '</i></div>' +
+    '<div style="flex:1;min-width:0"><b style="font-size:1.05rem">' + (done.length ? 'Keep going' : 'Start with RC-01') + '</b>' +
+    '<div style="color:var(--mute);font-size:.85rem;margin-top:.15rem">' + (done.length ? 'Average score ' + avg + '% \u00b7 ' + under + ' of ' + done.length + ' within the ideal time' : 'Pick a set, read, answer every question, then submit to see your corrections.') + '</div></div></div>';
+  h += '<div class="seg3">' + [['all', 'All ' + SETS.length], ['todo', 'To do ' + (SETS.length - done.length)], ['done', 'Done ' + done.length]].map(function (x) {
+    return '<button data-rcf="' + x[0] + '" class="' + (f === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div><div>';
+  if (!list.length) h += '<div class="empty">' + (f === 'done' ? 'Nothing finished yet. Open any set to begin.' : 'You have finished every set.') + '</div>';
+  list.forEach(function (s) {
+    var r = rcs[s.k], d = rcd && rcd.k === s.k, st, line;
+    if (r) { var p = rcPct(r); st = '<span class="stt ' + tone(p) + '">' + p + '%</span>'; line = r.score + '/' + r.n + ' \u00b7 ' + fmt(r.time) + ' used'; }
+    else if (d) { st = '<span class="stt run">' + IC.clock + '</span>'; line = 'In progress \u00b7 ' + fmt(rcd.elapsed); }
+    else { st = '<span class="stt"></span>'; line = s.qs.length + ' questions'; }
+    h += '<button class="setrow" data-rc="' + s.k + '">' + st + '<div style="min-width:0"><b>' + s.label + '</b><span class="m">CAT ' + esc(s.src) + ' \u00b7 passage ' + s.pi + '</span></div>' +
+      '<div class="r"><span class="tag">' + s.ideal + ' min ideal</span><br>' + esc(line) + '</div></button>';
+  });
+  h += '</div></main>' + tabs('rc');
+  $('#app').innerHTML = h; window.scrollTo(0, 0);
+}
+
+function openRcStart(k) {
+  var s = setByKey[k], r = rcs[k], d = rcd && rcd.k === k;
+  var st = { timer: true, mins: s.ideal };
+  var scrim = el('<div class="scrim"><div class="sheet" role="dialog" aria-label="Start ' + s.label + '"></div></div>');
+  document.body.appendChild(scrim);
+  function draw() {
+    var h = '<h3>' + s.label + '</h3><p class="lead">CAT ' + esc(s.src) + ' \u00b7 passage ' + s.pi + ' \u00b7 ' + s.qs.length + ' questions \u00b7 about ' + s.words + ' words</p>';
+    h += '<div class="tstat"><div><b>' + s.ideal + ' min</b><span>Ideal time</span></div><div><b>' + (r ? r.score + '/' + r.n : '\u2013') + '</b><span>Last score</span></div><div><b>' + (r ? r.tries : 0) + '</b><span>Attempts</span></div></div>';
+    if (d) {
+      h += '<div class="fb neutral" style="margin-top:1rem"><b>You have an unfinished attempt</b>' + fmt(rcd.elapsed) + ' used, ' + Object.keys(rcd.picks).length + ' of ' + s.qs.length + ' answered.</div>' +
+        '<div style="margin-top:1rem;display:grid;gap:.6rem"><button class="btn p block" id="res">Resume</button><button class="btn block" id="fresh">Start over</button></div>';
+    } else {
+      h += '<div class="lab">Timer</div><div class="seg"><button data-t="1" class="' + (st.timer ? 'on' : '') + '">Countdown</button><button data-t="0" class="' + (!st.timer ? 'on' : '') + '">No timer</button></div>';
+      if (st.timer) h += '<div class="step"><button class="sz" data-m="-1" aria-label="One minute less">\u2212</button><div><b>' + st.mins + ' min</b><span>' + (st.mins === s.ideal ? 'ideal for this set' : 'ideal is ' + s.ideal + ' min') + '</span></div><button class="sz" data-m="1" aria-label="One minute more">+</button></div>';
+      h += '<div style="margin-top:1rem"><button class="btn p block" id="go">' + (r ? 'Try again' : 'Start') + '</button></div>';
+    }
+    h += '<div style="margin-top:.6rem"><button class="btn block" id="cl">Close</button></div>';
+    $('.sheet', scrim).innerHTML = h;
+  }
+  draw();
+  scrim.addEventListener('click', function (e) {
+    if (e.target === scrim || e.target.id === 'cl') { scrim.remove(); return; }
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.t !== undefined) { st.timer = b.dataset.t === '1'; draw(); }
+    else if (b.dataset.m) { st.mins = Math.max(3, Math.min(40, st.mins + +b.dataset.m)); draw(); }
+    else if (b.id === 'go') { scrim.remove(); beginRc(k, st.timer ? st.mins * 60 : 0); }
+    else if (b.id === 'fresh') { scrim.remove(); rcd = null; save('rcd', null); openRcStart(k); }
+    else if (b.id === 'res') { scrim.remove(); cur = rcd; go('rcset'); }
+  });
+}
+function beginRc(k, limit) { cur = { k: k, picks: {}, qi: 0, tab: 'p', elapsed: 0, limit: limit }; rcd = cur; save('rcd', rcd); go('rcset'); }
+
+function startClock() {
+  clearInterval(rcTimer); lastTick = Date.now();
+  rcTimer = setInterval(function () {
+    if (!cur || location.hash !== '#rcset') { clearInterval(rcTimer); return; }
+    var n = Date.now(); if (!document.hidden) cur.elapsed += (n - lastTick) / 1000; lastTick = n;
+    updClock(); if (Math.round(cur.elapsed) % 5 === 0) save('rcd', cur);
+  }, 1000);
+}
+function clockText() {
+  if (!cur.limit) return { t: fmt(cur.elapsed), c: '' };
+  var r = cur.limit - cur.elapsed;
+  return r < 0 ? { t: '+' + fmt(-r), c: ' over' } : { t: fmt(r), c: r < 60 ? ' low' : '' };
+}
+function updClock() { var c = document.getElementById('rclk'); if (!c || !cur) return; var x = clockText(); c.className = 'clock' + x.c; c.lastChild.textContent = x.t; }
+
+function viewRcSet() {
+  if (!cur && rcd) cur = rcd;
+  if (!cur || !setByKey[cur.k]) { go('rc'); return; }
+  var s = setByKey[cur.k], n = s.qs.length, q = s.qs[cur.qi], answered = Object.keys(cur.picks).length, x = clockText();
+  var isWide = wide();
+  var h = '<div class="top"><button class="icon" data-act="rcexit" aria-label="Save and leave">' + IC.close + '</button><h1>' + s.label + '<div class="sub">CAT ' + esc(s.src) + ' \u00b7 ideal ' + s.ideal + ' min</div></h1>' +
+    '<button class="icon" data-act="size" aria-label="Text size">' + IC.text + '</button>' +
+    '<span class="clock' + x.c + '" id="rclk" aria-label="Timer">' + IC.clock + '<span>' + x.t + '</span></span></div>';
+  if (!isWide) h += '<div class="stick"><div class="seg"><button data-rctab="p" class="' + (cur.tab === 'p' ? 'on' : '') + '">Passage</button><button data-rctab="q" class="' + (cur.tab === 'q' ? 'on' : '') + '">Questions ' + answered + '/' + n + '</button></div></div>';
+  h += '<main' + (cur.tab === 'p' && !isWide ? ' class="pm"' : '') + '>';
+  var passage = '<div class="read' + (isWide ? ' pside' : ' pbox') + '"' + (isWide ? ' style="order:-1"' : '') + '>' + paras(P[s.k]) + '</div>';
+  var qblock = '<div class="qchips">' + s.qs.map(function (z, i) {
+    return '<button class="qc' + (z.id in cur.picks ? ' a' : '') + (i === cur.qi ? ' cur' : '') + '" data-rcq="' + i + '" aria-label="Question ' + (i + 1) + (z.id in cur.picks ? ', answered' : '') + '">' + (i + 1) + '</button>'; }).join('') +
+    '<button class="subpill" data-act="rcsubmit">Submit</button></div>' +
+    '<div class="meta"><span class="chip a">Question ' + (cur.qi + 1) + ' of ' + n + '</span>' + (q.s ? '<span class="chip">' + esc(q.s) + '</span>' : '') + '</div>' +
+    '<div class="qtext">' + esc(q.st) + '</div><div class="opts">' + q.o.map(function (o) {
+      return '<button class="opt rc' + (cur.picks[q.id] === o[0] ? ' sel' : '') + '" data-rcpick="' + esc(o[0]) + '" aria-pressed="' + (cur.picks[q.id] === o[0]) + '"><span class="l">' + esc(o[0]) + '</span><span>' + esc(o[1]) + '</span></button>'; }).join('') + '</div>' +
+    '<div class="hint">Tap an option to choose it, tap again to clear. Answers are shown after you submit.</div>';
+  if (isWide) h += '<div class="layout hasp">' + passage + '<div class="qcol">' + qblock + '</div></div>';
+  else h += cur.tab === 'p' ? passage : '<div class="qcol">' + qblock + '</div>';
+  h += '</main><div class="dock"><div>';
+  if (!isWide && cur.tab === 'p') h += '<button class="btn" data-act="size" aria-label="Text size">Aa</button><button class="btn p" data-rctab="q">' + (answered ? 'Back to questions' : 'Start questions') + '</button>';
+  else h += '<button class="btn" data-act="rcprev" aria-label="Previous question"' + (cur.qi === 0 ? ' disabled' : '') + '>' + IC.back.replace('<svg', '<svg width="22" height="22" style="stroke:currentColor;fill:none;stroke-width:2"') + '</button>' +
+    (cur.qi < n - 1 ? '<button class="btn p" data-act="rcnext">Next question</button>' : '<button class="btn p" data-act="rcsubmit">Review and submit</button>');
+  h += '</div></div>';
+  $('#app').innerHTML = h; window.scrollTo(0, 0); startClock();
+}
+function rcRefresh() { var y = window.scrollY; viewRcSet(); window.scrollTo(0, y); }
+
+function openRcSubmit() {
+  var s = setByKey[cur.k], n = s.qs.length, miss = s.qs.map(function (z, i) { return z.id in cur.picks ? 0 : i + 1; }).filter(Boolean);
+  var scrim = el('<div class="scrim"><div class="sheet" role="dialog" aria-label="Submit"></div></div>');
+  document.body.appendChild(scrim);
+  $('.sheet', scrim).innerHTML = '<h3>Submit ' + s.label + '?</h3><p class="lead">' + (miss.length ? 'You have not answered question' + (miss.length > 1 ? 's ' : ' ') + miss.join(', ') + '. Unanswered questions count as skipped.' : 'All ' + n + ' questions answered.') + '</p>' +
+    '<div class="tstat"><div><b>' + Object.keys(cur.picks).length + '/' + n + '</b><span>Answered</span></div><div><b>' + fmt(cur.elapsed) + '</b><span>Time used</span></div><div><b>' + s.ideal + ' min</b><span>Ideal</span></div></div>' +
+    '<div style="margin-top:1rem;display:grid;gap:.6rem"><button class="btn p block" id="ok">Submit and see answers</button><button class="btn block" id="no">Keep working</button></div>';
+  scrim.addEventListener('click', function (e) {
+    if (e.target === scrim || e.target.id === 'no') scrim.remove();
+    else if (e.target.id === 'ok') { scrim.remove(); finishRc(); }
+  });
+}
+function finishRc() {
+  var s = setByKey[cur.k], score = 0;
+  s.qs.forEach(function (z) { var p = cur.picks[z.id]; if (p) { var ok = p === z.c; if (ok) score++; prog[z.id] = ok ? 1 : 0; } });
+  save('prog', prog);
+  var old = rcs[s.k];
+  rcs[s.k] = { score: score, n: s.qs.length, time: Math.round(cur.elapsed), limit: cur.limit, ideal: s.ideal * 60, at: Date.now(), picks: cur.picks, tries: (old ? old.tries : 0) + 1 };
+  save('rcs', rcs);
+  ui.rck = s.k; cur = null; rcd = null; save('rcd', null); clearInterval(rcTimer);
+  go('rcres');
+}
+
+function viewRcResult() {
+  var s = setByKey[ui.rck], r = s && rcs[s.k];
+  if (!r) { go('rc'); return; }
+  var p = rcPct(r), diff = r.time - s.ideal * 60, per = r.time / r.n;
+  var h = '<div class="top"><button class="icon" data-go="rc" aria-label="All sets">' + IC.back + '</button><h1>' + s.label + ' result<div class="sub">CAT ' + esc(s.src) + ' \u00b7 passage ' + s.pi + '</div></h1></div><main>';
+  h += '<div class="resbox ' + tone(p) + '"><div class="big2">' + r.score + '<small>/' + r.n + '</small></div><div><b>' + p + '% correct</b><span>' + (p >= 75 ? 'Strong set. Check the few you missed.' : p >= 50 ? 'Decent. Read the corrections below.' : 'Tough one. Reread the passage with the corrections.') + '</span></div></div>';
+  h += '<div class="tstat"><div><b>' + fmt(r.time) + '</b><span>Your time</span></div><div><b style="color:var(--' + (diff <= 0 ? 'ok' : 'warn') + ')">' + (diff <= 0 ? '\u2212' : '+') + fmt(Math.abs(diff)) + '</b><span>vs ideal ' + s.ideal + ':00</span></div><div><b>' + fmt(per) + '</b><span>Per question</span></div></div>';
+  s.qs.forEach(function (q, i) {
+    var pick = r.picks[q.id], ok = pick === q.c, cls = !pick ? 'sk' : ok ? 'ok' : 'no';
+    h += '<div class="rq"><div class="meta" style="margin:0 0 .5rem"><span class="chip a">Q' + (i + 1) + '</span><span class="badge ' + cls + '">' + (!pick ? 'Skipped' : ok ? 'Correct' : 'Wrong') + '</span>' + (q.s ? '<span class="chip">' + esc(q.s) + '</span>' : '') + '</div>';
+    h += '<div class="qtext" style="margin-bottom:.4rem;font-size:1rem">' + esc(q.st) + '</div>';
+    q.o.forEach(function (o) {
+      var c = o[0] === q.c ? 'ok' : o[0] === pick ? 'no' : '';
+      h += '<div class="ro ' + c + '"><span class="l">' + esc(o[0]) + '</span><span>' + esc(o[1]) + '</span>' + (o[0] === q.c ? '<span class="t" style="color:var(--ok)">Answer</span>' : o[0] === pick ? '<span class="t" style="color:var(--bad)">You</span>' : '') + '</div>';
+    });
+    if (!ok) h += '<div class="fix"><b>Correction.</b> ' + (pick ? 'You chose ' + esc(pick) + '. ' : 'You skipped this one. ') + 'The answer is <b>' + esc(q.c) + '</b>. Reread the passage for the line that supports it, then compare it with the option you picked.</div>';
+    if (q.u === 1) h += '<div class="note">Unofficial answer, worked out by Claude. It can be wrong.</div>';
+    else if (q.u === 2) h += '<div class="note">Disputed answer from a coaching institute\u2019s key.</div>';
+    h += '</div>';
+  });
+  var nx = SETS[s.no];
+  h += '<div style="margin-top:1rem;display:grid;gap:.6rem"><button class="btn block" data-act="rcpassage" data-k="' + s.k + '">Read the passage</button><button class="btn block" data-rc="' + s.k + '">Try this set again</button>' + (nx ? '<button class="btn p block" data-rc="' + nx.k + '">Next: ' + nx.label + '</button>' : '') + '<button class="btn block" data-go="rc">All sets</button></div>';
+  h += '</main>' + tabs('rc');
+  $('#app').innerHTML = h; window.scrollTo(0, 0);
+}
+
 /* ---------- events ---------- */
 document.addEventListener('change', function (e) { if (e.target.id === 'aa') { prefs.auto = e.target.checked; save('prefs', prefs); toast(prefs.auto ? 'Auto-advance on' : 'Auto-advance off'); } });
 document.addEventListener('click', function (e) {
@@ -625,10 +845,20 @@ document.addEventListener('click', function (e) {
   var ty = t.closest('[data-type]'); if (ty) { openSetup(ty.dataset.type); return; }
   var sg = t.closest('[data-seg]'); if (sg) { ui.saved = sg.dataset.seg; viewSaved(); return; }
   var it = t.closest('.item'); if (it) { var l = viewSaved.list; startSession(l, ui.saved === 'mistakes' ? 'Mistakes' : 'Bookmarks', 0, false, +it.dataset.i); return; }
-  var op = t.closest('button.opt'); if (op && sess) { choose(op.dataset.l); return; }
+  var rr = t.closest('[data-rc]'); if (rr && !t.closest('.scrim')) { openRcStart(rr.dataset.rc); return; }
+  var rf = t.closest('[data-rcf]'); if (rf) { ui.rcf = rf.dataset.rcf; viewRcList(); return; }
+  var rt = t.closest('[data-rctab]'); if (rt && cur) { cur.tab = rt.dataset.rctab; save('rcd', cur); viewRcSet(); return; }
+  var rq = t.closest('[data-rcq]'); if (rq && cur) { cur.qi = +rq.dataset.rcq; cur.tab = 'q'; save('rcd', cur); viewRcSet(); return; }
+  var rp = t.closest('[data-rcpick]'); if (rp && cur) { var qq = setByKey[cur.k].qs[cur.qi]; if (cur.picks[qq.id] === rp.dataset.rcpick) delete cur.picks[qq.id]; else cur.picks[qq.id] = rp.dataset.rcpick; buzz(); save('rcd', cur); rcRefresh(); return; }
+  var op = t.closest('button.opt:not(.rc)'); if (op && sess) { choose(op.dataset.l); return; }
   var a = t.closest('[data-act]'); if (!a) return;
   var act = a.dataset.act, id = sess && sess.ids[sess.i], q = id && byId[id];
-  if (act === 'resume') go('session');
+  if (act === 'rcexit') { if (cur) save('rcd', cur); clearInterval(rcTimer); go('rc'); }
+  else if (act === 'rcprev') { if (cur.qi > 0) { cur.qi--; save('rcd', cur); rcRefresh(); } }
+  else if (act === 'rcnext') { if (cur.qi < setByKey[cur.k].qs.length - 1) { cur.qi++; save('rcd', cur); viewRcSet(); } }
+  else if (act === 'rcsubmit') openRcSubmit();
+  else if (act === 'rcpassage') openPassage(setByKey[a.dataset.k].qs[0]);
+  else if (act === 'resume') go('session');
   else if (act === 'exit') { if (confirm_leave()) go('home'); }
   else if (act === 'home') go('home');
   else if (act === 'next') next();
@@ -680,6 +910,7 @@ setSize(); setTheme();
       byId[q.id] = q;
     });
     if (sess) { sess.ids = sess.ids.filter(function (i) { return byId[i]; }); if (!sess.ids.length) sess = null; }
+    buildSets(); if (rcd && !setByKey[rcd.k]) { rcd = null; save('rcd', null); }
     route();
   })
   .catch(function () { fail('Could not load the question files. Check your connection and reload.'); });
