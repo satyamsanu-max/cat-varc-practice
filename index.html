@@ -353,7 +353,8 @@ main.pm{padding-bottom:calc(96px + var(--safe-b))}
   document.addEventListener('click', function (e) {
     if (!e.target.closest('[data-act=install]')) return;
     if (!dp) { guide(); return; }
-    var p = dp; dp = null; p.prompt();
+    var p = dp; dp = null;
+    try { Promise.resolve(p.prompt()).catch(guide); } catch (x) { guide(); }
   });
   window.addEventListener('appinstalled', function () { standalone = true; hide(); });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
@@ -378,6 +379,9 @@ var marks = load('marks', {});        // id -> 1 bookmarked
 var prefs = load('prefs', { size: 17, year: 'all', count: 20, onlyAns: true, shuffle: false });
 if (!prefs.theme) prefs.theme = 'auto';
 if (prefs.auto === undefined) prefs.auto = false;
+/* clear data left by a removed feature */
+try { localStorage.removeItem(KEY + 'gift'); sessionStorage.removeItem('cvp.lv'); } catch (e) {}
+if (prefs.gift) { if (prefs.pal === 'berry') delete prefs.pal; if (prefs.theme === 'dark') prefs.theme = 'auto'; delete prefs.gift; save('prefs', prefs); }
 var sess = load('sess', null);        // { ids, i, res, picks, title }
 var Q = [], P = {}, byId = {}, X = {};
 var ui = { saved: 'mistakes' };
